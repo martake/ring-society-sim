@@ -1,0 +1,387 @@
+{
+  "seed": 42,
+  "sweep_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "fail_prob": 0.4,
+  "sweep": {
+    "0.0": {
+      "lifespan_mean": 152.2,
+      "action_ratio": {
+        "cooperate": 0.0,
+        "hostile": 0.0,
+        "isolate": 1.0
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 152.2,
+          "assets_mean": 3597.9
+        },
+        "cooperator": {
+          "lifespan_mean": null,
+          "assets_mean": null
+        }
+      }
+    },
+    "0.1": {
+      "lifespan_mean": 152.9,
+      "action_ratio": {
+        "cooperate": 0.005,
+        "hostile": 0.0,
+        "isolate": 0.995
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 160.7,
+          "assets_mean": 3928.2
+        },
+        "cooperator": {
+          "lifespan_mean": 90.9,
+          "assets_mean": 818.0
+        }
+      }
+    },
+    "0.2": {
+      "lifespan_mean": 153.1,
+      "action_ratio": {
+        "cooperate": 0.012,
+        "hostile": 0.0,
+        "isolate": 0.988
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 165.2,
+          "assets_mean": 4106.2
+        },
+        "cooperator": {
+          "lifespan_mean": 99.9,
+          "assets_mean": 905.0
+        }
+      }
+    },
+    "0.3": {
+      "lifespan_mean": 149.0,
+      "action_ratio": {
+        "cooperate": 0.019,
+        "hostile": 0.0,
+        "isolate": 0.981
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 171.9,
+          "assets_mean": 4715.6
+        },
+        "cooperator": {
+          "lifespan_mean": 94.6,
+          "assets_mean": 863.6
+        }
+      }
+    },
+    "0.4": {
+      "lifespan_mean": 144.4,
+      "action_ratio": {
+        "cooperate": 0.025,
+        "hostile": 0.0,
+        "isolate": 0.975
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 171.7,
+          "assets_mean": 4994.1
+        },
+        "cooperator": {
+          "lifespan_mean": 99.3,
+          "assets_mean": 896.8
+        }
+      }
+    },
+    "0.5": {
+      "lifespan_mean": 145.0,
+      "action_ratio": {
+        "cooperate": 0.042,
+        "hostile": 0.0,
+        "isolate": 0.958
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 183.4,
+          "assets_mean": 6106.3
+        },
+        "cooperator": {
+          "lifespan_mean": 106.4,
+          "assets_mean": 982.7
+        }
+      }
+    },
+    "0.6": {
+      "lifespan_mean": 135.8,
+      "action_ratio": {
+        "cooperate": 0.053,
+        "hostile": 0.0,
+        "isolate": 0.947
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 199.8,
+          "assets_mean": 7287.1
+        },
+        "cooperator": {
+          "lifespan_mean": 95.5,
+          "assets_mean": 883.4
+        }
+      }
+    },
+    "0.7": {
+      "lifespan_mean": 128.0,
+      "action_ratio": {
+        "cooperate": 0.073,
+        "hostile": 0.0,
+        "isolate": 0.927
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 197.1,
+          "assets_mean": 8764.0
+        },
+        "cooperator": {
+          "lifespan_mean": 96.6,
+          "assets_mean": 917.3
+        }
+      }
+    },
+    "0.8": {
+      "lifespan_mean": 125.7,
+      "action_ratio": {
+        "cooperate": 0.099,
+        "hostile": 0.0,
+        "isolate": 0.901
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 209.5,
+          "assets_mean": 11391.6
+        },
+        "cooperator": {
+          "lifespan_mean": 101.9,
+          "assets_mean": 983.5
+        }
+      }
+    },
+    "0.9": {
+      "lifespan_mean": 128.6,
+      "action_ratio": {
+        "cooperate": 0.14,
+        "hostile": 0.0,
+        "isolate": 0.86
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 265.8,
+          "assets_mean": 17783.8
+        },
+        "cooperator": {
+          "lifespan_mean": 108.2,
+          "assets_mean": 1083.3
+        }
+      }
+    },
+    "1.0": {
+      "lifespan_mean": 285.9,
+      "action_ratio": {
+        "cooperate": 0.645,
+        "hostile": 0.0,
+        "isolate": 0.355
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": null,
+          "assets_mean": null
+        },
+        "cooperator": {
+          "lifespan_mean": 285.9,
+          "assets_mean": 4683.2
+        }
+      }
+    }
+  },
+  "f_sweep_at_c30": {
+    "0.00": {
+      "lifespan_mean": 8.0,
+      "action_ratio": {
+        "cooperate": 0.001,
+        "hostile": 0.882,
+        "isolate": 0.117
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 10.6,
+          "assets_mean": 97.3
+        },
+        "cooperator": {
+          "lifespan_mean": 1.8,
+          "assets_mean": 10.3
+        }
+      }
+    },
+    "0.10": {
+      "lifespan_mean": 8.1,
+      "action_ratio": {
+        "cooperate": 0.004,
+        "hostile": 0.856,
+        "isolate": 0.141
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 10.4,
+          "assets_mean": 94.7
+        },
+        "cooperator": {
+          "lifespan_mean": 2.7,
+          "assets_mean": 17.4
+        }
+      }
+    },
+    "0.20": {
+      "lifespan_mean": 8.5,
+      "action_ratio": {
+        "cooperate": 0.012,
+        "hostile": 0.803,
+        "isolate": 0.184
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 10.2,
+          "assets_mean": 94.6
+        },
+        "cooperator": {
+          "lifespan_mean": 4.3,
+          "assets_mean": 33.5
+        }
+      }
+    },
+    "0.30": {
+      "lifespan_mean": 8.9,
+      "action_ratio": {
+        "cooperate": 0.023,
+        "hostile": 0.738,
+        "isolate": 0.239
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 9.7,
+          "assets_mean": 86.8
+        },
+        "cooperator": {
+          "lifespan_mean": 6.9,
+          "assets_mean": 58.0
+        }
+      }
+    },
+    "0.35": {
+      "lifespan_mean": 149.0,
+      "action_ratio": {
+        "cooperate": 0.019,
+        "hostile": 0.0,
+        "isolate": 0.981
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 171.9,
+          "assets_mean": 4715.6
+        },
+        "cooperator": {
+          "lifespan_mean": 94.6,
+          "assets_mean": 863.6
+        }
+      }
+    },
+    "0.40": {
+      "lifespan_mean": 149.0,
+      "action_ratio": {
+        "cooperate": 0.019,
+        "hostile": 0.0,
+        "isolate": 0.981
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 171.9,
+          "assets_mean": 4715.6
+        },
+        "cooperator": {
+          "lifespan_mean": 94.6,
+          "assets_mean": 863.6
+        }
+      }
+    },
+    "0.45": {
+      "lifespan_mean": 149.0,
+      "action_ratio": {
+        "cooperate": 0.019,
+        "hostile": 0.0,
+        "isolate": 0.981
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 171.9,
+          "assets_mean": 4715.6
+        },
+        "cooperator": {
+          "lifespan_mean": 94.6,
+          "assets_mean": 863.6
+        }
+      }
+    },
+    "0.50": {
+      "lifespan_mean": 149.0,
+      "action_ratio": {
+        "cooperate": 0.019,
+        "hostile": 0.0,
+        "isolate": 0.981
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 171.9,
+          "assets_mean": 4715.6
+        },
+        "cooperator": {
+          "lifespan_mean": 94.6,
+          "assets_mean": 863.6
+        }
+      }
+    }
+  },
+  "cluster_effect": {
+    "cooperator": {
+      "0": {
+        "lifespan_mean": 93.8,
+        "agents": 748
+      },
+      "1": {
+        "lifespan_mean": 99.6,
+        "agents": 1042
+      },
+      "2": {
+        "lifespan_mean": 106.5,
+        "agents": 634
+      }
+    },
+    "rational": {
+      "0": {
+        "lifespan_mean": 152.2,
+        "agents": 1307
+      },
+      "1": {
+        "lifespan_mean": 197.4,
+        "agents": 775
+      },
+      "2": {
+        "lifespan_mean": 250.4,
+        "agents": 258
+      }
+    }
+  }
+}
