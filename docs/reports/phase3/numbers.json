@@ -1,0 +1,256 @@
+{
+  "seed": 42,
+  "sweep_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "isolate_control": {
+    "lifespan_mean": 152.25,
+    "assets_mean": 3597.87,
+    "assets_per_yield": 22.77
+  },
+  "sweep": {
+    "0.0": {
+      "lifespan_mean": 6.7,
+      "action_ratio": {
+        "cooperate": 0.0,
+        "hostile": 1.0,
+        "isolate": 0.0
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 6.7,
+          "assets_mean": 40.8
+        },
+        "cooperator": {
+          "lifespan_mean": null,
+          "assets_mean": null
+        }
+      },
+      "assets_per_yield": 3.5
+    },
+    "0.1": {
+      "lifespan_mean": 7.1,
+      "action_ratio": {
+        "cooperate": 0.0,
+        "hostile": 0.963,
+        "isolate": 0.037
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 7.6,
+          "assets_mean": 51.5
+        },
+        "cooperator": {
+          "lifespan_mean": 1.8,
+          "assets_mean": 9.6
+        }
+      },
+      "assets_per_yield": 3.97
+    },
+    "0.2": {
+      "lifespan_mean": 7.5,
+      "action_ratio": {
+        "cooperate": 0.0,
+        "hostile": 0.92,
+        "isolate": 0.08
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 9.0,
+          "assets_mean": 70.8
+        },
+        "cooperator": {
+          "lifespan_mean": 1.8,
+          "assets_mean": 9.9
+        }
+      },
+      "assets_per_yield": 4.7
+    },
+    "0.3": {
+      "lifespan_mean": 8.0,
+      "action_ratio": {
+        "cooperate": 0.001,
+        "hostile": 0.882,
+        "isolate": 0.117
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 10.6,
+          "assets_mean": 97.3
+        },
+        "cooperator": {
+          "lifespan_mean": 1.8,
+          "assets_mean": 10.3
+        }
+      },
+      "assets_per_yield": 5.53
+    },
+    "0.4": {
+      "lifespan_mean": 8.4,
+      "action_ratio": {
+        "cooperate": 0.0,
+        "hostile": 0.851,
+        "isolate": 0.149
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 13.0,
+          "assets_mean": 158.6
+        },
+        "cooperator": {
+          "lifespan_mean": 1.7,
+          "assets_mean": 8.9
+        }
+      },
+      "assets_per_yield": 7.3
+    },
+    "0.5": {
+      "lifespan_mean": 8.8,
+      "action_ratio": {
+        "cooperate": 0.001,
+        "hostile": 0.819,
+        "isolate": 0.18
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 16.0,
+          "assets_mean": 290.1
+        },
+        "cooperator": {
+          "lifespan_mean": 1.7,
+          "assets_mean": 9.1
+        }
+      },
+      "assets_per_yield": 10.78
+    },
+    "0.6": {
+      "lifespan_mean": 9.0,
+      "action_ratio": {
+        "cooperate": 0.001,
+        "hostile": 0.782,
+        "isolate": 0.216
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 20.3,
+          "assets_mean": 913.9
+        },
+        "cooperator": {
+          "lifespan_mean": 1.5,
+          "assets_mean": 7.6
+        }
+      },
+      "assets_per_yield": 26.3
+    },
+    "0.7": {
+      "lifespan_mean": 8.8,
+      "action_ratio": {
+        "cooperate": 0.003,
+        "hostile": 0.732,
+        "isolate": 0.265
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 25.3,
+          "assets_mean": 1852.9
+        },
+        "cooperator": {
+          "lifespan_mean": 1.7,
+          "assets_mean": 9.4
+        }
+      },
+      "assets_per_yield": 40.91
+    },
+    "0.8": {
+      "lifespan_mean": 8.8,
+      "action_ratio": {
+        "cooperate": 0.011,
+        "hostile": 0.629,
+        "isolate": 0.36
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 35.2,
+          "assets_mean": 4256.7
+        },
+        "cooperator": {
+          "lifespan_mean": 2.3,
+          "assets_mean": 14.4
+        }
+      },
+      "assets_per_yield": 61.9
+    },
+    "0.9": {
+      "lifespan_mean": 9.2,
+      "action_ratio": {
+        "cooperate": 0.035,
+        "hostile": 0.472,
+        "isolate": 0.494
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": 59.9,
+          "assets_mean": 10587.3
+        },
+        "cooperator": {
+          "lifespan_mean": 3.6,
+          "assets_mean": 27.0
+        }
+      },
+      "assets_per_yield": 76.09
+    },
+    "1.0": {
+      "lifespan_mean": 285.9,
+      "action_ratio": {
+        "cooperate": 0.645,
+        "hostile": 0.0,
+        "isolate": 0.355
+      },
+      "by_strategy": {
+        "rational": {
+          "lifespan_mean": null,
+          "assets_mean": null
+        },
+        "cooperator": {
+          "lifespan_mean": 285.9,
+          "assets_mean": 4683.2
+        }
+      },
+      "assets_per_yield": 15.87
+    }
+  },
+  "cluster_effect": {
+    "cooperator": {
+      "0": {
+        "lifespan_mean": 1.4,
+        "agents": 21302
+      },
+      "1": {
+        "lifespan_mean": 3.8,
+        "agents": 3273
+      },
+      "2": {
+        "lifespan_mean": 39.7,
+        "agents": 279
+      }
+    },
+    "rational": {
+      "0": {
+        "lifespan_mean": 10.3,
+        "agents": 24087
+      },
+      "1": {
+        "lifespan_mean": 47.0,
+        "agents": 1875
+      },
+      "2": {
+        "lifespan_mean": 228.4,
+        "agents": 155
+      }
+    }
+  }
+}

@@ -110,6 +110,44 @@ class CooperationTest(unittest.TestCase):
         self.assertEqual(world.debts[(a1.id, a0.id)], 4)
 
 
+class CooperatorTest(unittest.TestCase):
+    def test_mutual_cooperation_is_stable(self):
+        # 閾値 2g+2 = 10 を超える生命力があるので全員が両隣に協調する。
+        world = World(
+            make_config(strategy_mix={"cooperator": 1.0}, initial_life=20)
+        )
+        world.step()
+        # 与える 2g と受け取る 2g が相殺し、upkeep -1 / yield +1 も相殺。
+        for agent in world.agents:
+            self.assertEqual(agent.life, 20)
+            self.assertEqual(agent.action_counts[Action.COOPERATE], 2)
+        # n=3 の円環では 3 ペア x 双方向 = 6 本の貸し借りが生まれる
+        self.assertEqual(len(world.debts), 6)
+
+    def test_isolates_when_life_insufficient(self):
+        # 自然減少後の生命力 9 は閾値 10 を超えないため協調しない。
+        world = World(
+            make_config(strategy_mix={"cooperator": 1.0}, initial_life=10)
+        )
+        world.step()
+        for agent in world.agents:
+            self.assertEqual(agent.life, 10)
+            self.assertEqual(agent.action_counts[Action.COOPERATE], 0)
+        self.assertEqual(world.debts, {})
+
+    def test_never_hostile_even_under_attack(self):
+        world = World(
+            make_config(
+                strategy_mix={"cooperator": 1.0}, initial_life=30, turns=20
+            )
+        )
+        world.agents[0].strategy_name = "always_hostile"
+        records = world.run()
+        for r in records:
+            if r.strategy_name == "cooperator":
+                self.assertEqual(r.action_counts.get("hostile", 0), 0)
+
+
 class HostilityTest(unittest.TestCase):
     def test_one_sided_attack(self):
         world = World(make_config())

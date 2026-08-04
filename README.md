@@ -5,6 +5,7 @@
 検証レポート:
 
 - [Phase 1: 単純な期待利得エージェント](docs/reports/phase1/report.md) — 図表は `scripts/phase1_report.py` で再現可能
+- [Phase 3: 「協調大好き」エージェントは世界を変えるか](docs/reports/phase3/report.md) — 図表は `scripts/phase3_report.py` で再現可能
 
 依存ライブラリなし(Python 3.10+ の標準ライブラリのみ)。
 
@@ -34,6 +35,7 @@ python3 -m social_sim --seed 42 \
 |---|---|
 | `rational` | 相手の攻撃確率を履歴から推定し、単純な期待利得を最大化 |
 | `titfortat` | 相手が直前に自分へ向けた行動を鏡写し(初手は孤立) |
+| `cooperator` | 協調大好き。死なない余力(生命力 > 2g+2)がある限り無条件で協調し、決して敵対しない |
 | `random` | 3行動から一様ランダム |
 | `isolate` | 常に孤立 |
 

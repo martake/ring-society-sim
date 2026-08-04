@@ -54,6 +54,25 @@ class TitForTatStrategy(Strategy):
         return last
 
 
+class CooperatorStrategy(Strategy):
+    """協調大好き。自分が死なない限り、相手が誰でも(攻撃されていても)協調し続ける。
+
+    decide() は左右それぞれで呼ばれ、互いの決定を知れないため、
+    最悪ケース(左右両方に同時協調 = -2g の後、産出 -1 と翌ターンの
+    自然減少 -1)でも生き残れる生命力があるときだけ協調する。
+    余力がなければ孤立。決して敵対しない。
+    """
+
+    name = "cooperator"
+
+    def decide(self, obs, neighbor, config, rng) -> Action:
+        if not neighbor.exists:
+            return Action.ISOLATE
+        if obs.my_life > 2 * config.g + 2:
+            return Action.COOPERATE
+        return Action.ISOLATE
+
+
 class RationalStrategy(Strategy):
     """単純な期待利得の評価関数で行動を選ぶ。
 
@@ -97,7 +116,13 @@ class RationalStrategy(Strategy):
 
 STRATEGIES: dict[str, type[Strategy]] = {
     cls.name: cls
-    for cls in (IsolateStrategy, RandomStrategy, TitForTatStrategy, RationalStrategy)
+    for cls in (
+        IsolateStrategy,
+        RandomStrategy,
+        TitForTatStrategy,
+        CooperatorStrategy,
+        RationalStrategy,
+    )
 }
 
 
