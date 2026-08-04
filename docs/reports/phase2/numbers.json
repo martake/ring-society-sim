@@ -1,0 +1,117 @@
+{
+  "seed": 42,
+  "f_sweep_rational100": {
+    "0.000": {
+      "hostile_ratio": 1.0,
+      "lifespan_mean": 6.7,
+      "hostile_failures": 0
+    },
+    "0.050": {
+      "hostile_ratio": 1.0,
+      "lifespan_mean": 6.7,
+      "hostile_failures": 0
+    },
+    "0.100": {
+      "hostile_ratio": 1.0,
+      "lifespan_mean": 6.7,
+      "hostile_failures": 0
+    },
+    "0.150": {
+      "hostile_ratio": 1.0,
+      "lifespan_mean": 6.7,
+      "hostile_failures": 0
+    },
+    "0.200": {
+      "hostile_ratio": 1.0,
+      "lifespan_mean": 6.7,
+      "hostile_failures": 0
+    },
+    "0.250": {
+      "hostile_ratio": 1.0,
+      "lifespan_mean": 6.7,
+      "hostile_failures": 0
+    },
+    "0.300": {
+      "hostile_ratio": 1.0,
+      "lifespan_mean": 6.7,
+      "hostile_failures": 0
+    },
+    "0.333": {
+      "hostile_ratio": 0.687,
+      "lifespan_mean": 9.5,
+      "hostile_failures": 1207
+    },
+    "0.350": {
+      "hostile_ratio": 0.0,
+      "lifespan_mean": 157.9,
+      "hostile_failures": 0
+    },
+    "0.400": {
+      "hostile_ratio": 0.0,
+      "lifespan_mean": 157.9,
+      "hostile_failures": 0
+    },
+    "0.450": {
+      "hostile_ratio": 0.0,
+      "lifespan_mean": 157.9,
+      "hostile_failures": 0
+    },
+    "0.500": {
+      "hostile_ratio": 0.0,
+      "lifespan_mean": 157.9,
+      "hostile_failures": 0
+    }
+  },
+  "mixed_f0": {
+    "lifespan_mean": 9.1,
+    "action_ratio": {
+      "cooperate": 0.032,
+      "hostile": 0.738,
+      "isolate": 0.23
+    },
+    "by_strategy": {
+      "isolate": {
+        "lifespan_mean": 2.1,
+        "lifetime_assets_mean": 16.8
+      },
+      "random": {
+        "lifespan_mean": 1.7,
+        "lifetime_assets_mean": 14.2
+      },
+      "rational": {
+        "lifespan_mean": 27.9,
+        "lifetime_assets_mean": 1581.4
+      },
+      "titfortat": {
+        "lifespan_mean": 5.1,
+        "lifetime_assets_mean": 35.4
+      }
+    }
+  },
+  "mixed_f04": {
+    "lifespan_mean": 139.3,
+    "action_ratio": {
+      "cooperate": 0.007,
+      "hostile": 0.004,
+      "isolate": 0.989
+    },
+    "by_strategy": {
+      "isolate": {
+        "lifespan_mean": 209.8,
+        "lifetime_assets_mean": 6041.4
+      },
+      "random": {
+        "lifespan_mean": 6.4,
+        "lifetime_assets_mean": 63.4
+      },
+      "rational": {
+        "lifespan_mean": 186.0,
+        "lifetime_assets_mean": 4679.8
+      },
+      "titfortat": {
+        "lifespan_mean": 152.5,
+        "lifetime_assets_mean": 3194.9
+      }
+    }
+  }
+}

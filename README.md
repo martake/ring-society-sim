@@ -5,6 +5,7 @@
 検証レポート:
 
 - [Phase 1: 単純な期待利得エージェント](docs/reports/phase1/report.md) — 図表は `scripts/phase1_report.py` で再現可能
+- [Phase 2: 敵対にリスクを与えると社会はどうなるか](docs/reports/phase2/report.md) — 図表は `scripts/phase2_report.py` で再現可能
 - [Phase 3: 「協調大好き」エージェントは世界を変えるか](docs/reports/phase3/report.md) — 図表は `scripts/phase3_report.py` で再現可能
 - [Phase 4: ルールが善意を保護する世界で、少数の善意は定着するか](docs/reports/phase4/report.md) — 図表は `scripts/phase4_report.py` で再現可能
 - [Phase 5: 条件付きの善意 vs 制度の修正 — ただ乗りへの2つの解の対決](docs/reports/phase5/report.md) — 図表は `scripts/phase5_report.py` で再現可能
