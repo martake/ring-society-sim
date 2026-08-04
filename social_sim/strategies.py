@@ -58,11 +58,13 @@ class RationalStrategy(Strategy):
     """単純な期待利得の評価関数で行動を選ぶ。
 
     相手が自分を攻撃してくる確率 p を行動履歴からラプラス平滑化で推定し、
-    各行動の期待利得を比較する:
+    各行動の期待利得を比較する。一方的な敵対が確率 f で失敗する
+    (失敗した攻撃者は t+1 を失い、防御側が t を得る)ルールを織り込むと:
 
-      孤立:   -p * t
-      敵対:   p * (-1) + (1 - p) * (t - 1)
-      協調:   -p * t - g + Σ_{k=1..g} δ^k   (返済の割引現在価値)
+      被攻撃時の損得(自分が敵対しない場合): (1-f)*(-t) + f*(+t) = t*(2f-1)
+      孤立:   p * t * (2f-1)
+      敵対:   p * (-1) + (1 - p) * ((1-f)*(t-1) + f*(-(t+1)))
+      協調:   p * t * (2f-1) - g + Σ_{k=1..g} δ^k   (返済の割引現在価値)
 
     協調は自分の生命力が g を上回る余力がある場合のみ候補になる。
     同値の場合は 孤立 > 協調 > 敵対 の順で保守的に選ぶ。
@@ -78,14 +80,16 @@ class RationalStrategy(Strategy):
         attacks = sum(1 for a in history if a is Action.HOSTILE)
         p = (attacks + 1) / (len(history) + 2)
 
-        t, g, d = config.t, config.g, config.discount
+        t, g, d, f = config.t, config.g, config.discount, config.hostile_fail_prob
+        attacked_ev = t * (2 * f - 1)  # 敵対せず攻撃を受けたときの期待損得
         ev = {
-            Action.ISOLATE: -p * t,
-            Action.HOSTILE: p * -1 + (1 - p) * (t - 1),
+            Action.ISOLATE: p * attacked_ev,
+            Action.HOSTILE: p * -1
+            + (1 - p) * ((1 - f) * (t - 1) + f * -(t + 1)),
         }
         if obs.my_life > g + 1:
             repayment_pv = sum(d**k for k in range(1, g + 1))
-            ev[Action.COOPERATE] = -p * t - g + repayment_pv
+            ev[Action.COOPERATE] = p * attacked_ev - g + repayment_pv
 
         priority = [Action.ISOLATE, Action.COOPERATE, Action.HOSTILE]
         return max(ev, key=lambda a: (ev[a], -priority.index(a)))

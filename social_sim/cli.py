@@ -35,6 +35,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seed", type=int, default=None, help="乱数シード")
     p.add_argument("--g", type=int, default=5, help="協調で分け与える量")
     p.add_argument("--t", type=int, default=3, help="敵対で奪う量")
+    p.add_argument(
+        "--hostile-fail-prob",
+        type=float,
+        default=0.0,
+        help="一方的な敵対が失敗する確率 (失敗時は t を逆に奪われる)",
+    )
     p.add_argument("--respawn", type=int, default=5, help="再誕生までのターン数 X")
     p.add_argument("--initial-life", type=int, default=10)
     p.add_argument(
@@ -64,6 +70,7 @@ def main(argv: list[str] | None = None) -> None:
         seed=args.seed,
         g=args.g,
         t=args.t,
+        hostile_fail_prob=args.hostile_fail_prob,
         respawn_delay=args.respawn,
         initial_life=args.initial_life,
         yield_config=YieldConfig(

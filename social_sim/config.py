@@ -30,6 +30,11 @@ class SimConfig:
     t: int = 3
     respawn_delay: int = 5
 
+    # 一方的な敵対(相手が敵対を選んでいない)が失敗する確率。
+    # 失敗すると奪おうとした t を逆に相手に奪われる。攻撃コスト 1 は成否によらず払う。
+    # 相互敵対は従来どおり双方 -1 で、この判定の対象外。
+    hostile_fail_prob: float = 0.0
+
     initial_life: int = 10
 
     yield_config: YieldConfig = field(default_factory=YieldConfig)

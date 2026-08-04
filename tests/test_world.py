@@ -130,6 +130,31 @@ class HostilityTest(unittest.TestCase):
         for agent in world.agents:
             self.assertEqual(agent.life, 8)
 
+    def test_one_sided_attack_failure(self):
+        world = World(make_config(hostile_fail_prob=1.0))
+        a0, a1 = world.agents[0], world.agents[1]
+        a0.strategy_name = "hostile_right_once"
+
+        world.step()
+        # 失敗確定: 攻撃側 -(t+1) = -4, 被攻撃側 +t = +3 (upkeep/yield は相殺)
+        self.assertEqual(a0.life, 16)
+        self.assertEqual(a1.life, 23)
+        self.assertEqual(world.turn_stats[0]["hostile_fail"], 1)
+
+    def test_mutual_hostility_never_fails(self):
+        world = World(
+            make_config(
+                strategy_mix={"always_hostile": 1.0},
+                initial_life=10,
+                hostile_fail_prob=1.0,
+            )
+        )
+        world.step()
+        # 相互敵対は失敗判定の対象外: 従来どおり -2/ターン
+        for agent in world.agents:
+            self.assertEqual(agent.life, 8)
+        self.assertEqual(world.turn_stats[0]["hostile_fail"], 0)
+
 
 class DeathAndRespawnTest(unittest.TestCase):
     def test_death_and_respawn_timing(self):

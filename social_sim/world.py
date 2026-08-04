@@ -189,7 +189,21 @@ class World:
 
         # 3b. 相互作用の解決 (各隣接ペアを一度ずつ)
         g, t = self.config.g, self.config.t
+        fail_prob = self.config.hostile_fail_prob
         turn_actions = {a: 0 for a in Action}
+        hostile_failures = 0
+
+        def resolve_one_sided_attack(attacker: Agent, defender: Agent) -> None:
+            # fail_prob=0 のときは乱数を消費しない (Phase 1 の再現性維持)
+            nonlocal hostile_failures
+            if fail_prob > 0 and self.rng.random() < fail_prob:
+                deltas[attacker.id] -= t + 1  # 攻撃コスト 1 + 奪おうとした t を逆に奪われる
+                deltas[defender.id] += t
+                hostile_failures += 1
+            else:
+                deltas[attacker.id] += t - 1
+                deltas[defender.id] -= t
+
         for i in range(n):
             j = (i + 1) % n
             if n == 2 and i == 1:
@@ -209,11 +223,9 @@ class World:
                 deltas[y.id] -= 1
             else:
                 if ax is Action.HOSTILE:
-                    deltas[x.id] += t - 1
-                    deltas[y.id] -= t
+                    resolve_one_sided_attack(x, y)
                 if ay is Action.HOSTILE:
-                    deltas[y.id] += t - 1
-                    deltas[x.id] -= t
+                    resolve_one_sided_attack(y, x)
             # 協調は攻撃を受けたかに関わらず成立する(同時解決)
             if ax is Action.COOPERATE:
                 deltas[x.id] -= g
@@ -257,6 +269,7 @@ class World:
                 "cooperate": turn_actions[Action.COOPERATE],
                 "hostile": turn_actions[Action.HOSTILE],
                 "isolate": turn_actions[Action.ISOLATE],
+                "hostile_fail": hostile_failures,
             }
         )
 
