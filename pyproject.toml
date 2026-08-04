@@ -1,0 +1,15 @@
+[project]
+name = "social-sim"
+version = "0.1.0"
+description = "Agent-based social simulation on a ring world"
+requires-python = ">=3.10"
+
+[project.scripts]
+social-sim = "social_sim.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["social_sim*"]
