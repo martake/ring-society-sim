@@ -189,6 +189,15 @@ class World:
 
         # 3b. 相互作用の解決 (各隣接ペアを一度ずつ)
         g, t = self.config.g, self.config.t
+        accumulate = self.config.debt_mode == "accumulate"
+
+        def add_debt(debtor: Agent, creditor: Agent) -> None:
+            key = (debtor.id, creditor.id)
+            if accumulate:
+                self.debts[key] = self.debts.get(key, 0) + g
+            else:
+                self.debts[key] = g  # 新しい協調で返済カウントを数え直す
+
         fail_prob = self.config.hostile_fail_prob
         turn_actions = {a: 0 for a in Action}
         hostile_failures = 0
@@ -230,11 +239,11 @@ class World:
             if ax is Action.COOPERATE:
                 deltas[x.id] -= g
                 deltas[y.id] += g
-                self.debts[(y.id, x.id)] = g  # 新しい協調で返済カウントを数え直す
+                add_debt(y, x)
             if ay is Action.COOPERATE:
                 deltas[y.id] -= g
                 deltas[x.id] += g
-                self.debts[(x.id, y.id)] = g
+                add_debt(x, y)
 
         for agent_id, delta in deltas.items():
             agent = self.agents_by_id[agent_id]

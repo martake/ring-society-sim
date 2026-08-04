@@ -148,6 +148,46 @@ class CooperatorTest(unittest.TestCase):
                 self.assertEqual(r.action_counts.get("hostile", 0), 0)
 
 
+class ReciprocatorTest(unittest.TestCase):
+    def test_grace_then_stops_against_non_reciprocator(self):
+        # g=4: グレース期間は観測履歴 4 件未満。isolate 相手には
+        # 最初の 4 ターンだけ贈り、以後は協調しなくなる。
+        world = World(make_config(initial_life=40, turns=12))
+        agent = world.agents[0]
+        agent.strategy_name = "reciprocator"
+        for _ in range(12):
+            world.step()
+        self.assertEqual(agent.action_counts[Action.COOPERATE], 8)  # 4ターン x 両隣
+        self.assertGreater(agent.action_counts[Action.ISOLATE], 0)
+        self.assertEqual(agent.action_counts[Action.HOSTILE], 0)
+
+    def test_mutual_reciprocation_is_sustained(self):
+        # 全員 reciprocator ならグレース期間で贈り合いが始まり、
+        # 互恵確認により期間終了後も協調が続く。
+        world = World(
+            make_config(strategy_mix={"reciprocator": 1.0}, initial_life=40, turns=12)
+        )
+        for _ in range(12):
+            world.step()
+        for agent in world.agents:
+            # グレース期間だけなら最大 8。それを超えて協調が続いている。
+            self.assertGreater(agent.action_counts[Action.COOPERATE], 8)
+
+
+class DebtModeTest(unittest.TestCase):
+    def test_accumulate_adds_instead_of_reset(self):
+        world = World(make_config(debt_mode="accumulate"))
+        a0, a1 = world.agents[0], world.agents[1]
+        a0.strategy_name = "coop_right_on_turns"
+        CoopRightOnTurns.turns = frozenset({1, 3})
+
+        world.step()  # ターン1: 協調 → 残り4
+        world.step()  # ターン2: 返済1 → 残り3
+        self.assertEqual(world.debts[(a1.id, a0.id)], 3)
+        world.step()  # ターン3: 返済で残り2になった後、新たな協調で 2+4=6
+        self.assertEqual(world.debts[(a1.id, a0.id)], 6)
+
+
 class HostilityTest(unittest.TestCase):
     def test_one_sided_attack(self):
         world = World(make_config())

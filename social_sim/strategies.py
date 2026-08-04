@@ -73,6 +73,29 @@ class CooperatorStrategy(Strategy):
         return Action.ISOLATE
 
 
+class ReciprocatorStrategy(Strategy):
+    """条件付きの協調大好き。返してくれる相手にだけ協調し続ける。
+
+    余力条件は cooperator と同じ (my_life > 2g+2)。新しい隣人
+    (観測履歴が g 件未満) には先に贈る(グレース期間)。関係が古いのに
+    直近 2g 件の中で一度も協調を返してこない相手には協調しない。
+    決して敵対しない。
+    """
+
+    name = "reciprocator"
+
+    def decide(self, obs, neighbor, config, rng) -> Action:
+        if not neighbor.exists:
+            return Action.ISOLATE
+        if obs.my_life <= 2 * config.g + 2:
+            return Action.ISOLATE
+        hist = neighbor.incoming_history
+        grace = len(hist) < config.g
+        if grace or Action.COOPERATE in hist[-(2 * config.g) :]:
+            return Action.COOPERATE
+        return Action.ISOLATE
+
+
 class RationalStrategy(Strategy):
     """単純な期待利得の評価関数で行動を選ぶ。
 
@@ -121,6 +144,7 @@ STRATEGIES: dict[str, type[Strategy]] = {
         RandomStrategy,
         TitForTatStrategy,
         CooperatorStrategy,
+        ReciprocatorStrategy,
         RationalStrategy,
     )
 }

@@ -35,6 +35,11 @@ class SimConfig:
     # 相互敵対は従来どおり双方 -1 で、この判定の対象外。
     hostile_fail_prob: float = 0.0
 
+    # 返済カウントの扱い。
+    #   "reset":      返済中に新たな協調があるとカウントを g に数え直す(初期設計)
+    #   "accumulate": 新たな協調のたびにカウントを g 追加する(贈与は必ず全額返済対象になる)
+    debt_mode: str = "reset"
+
     initial_life: int = 10
 
     yield_config: YieldConfig = field(default_factory=YieldConfig)

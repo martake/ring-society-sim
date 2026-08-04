@@ -41,6 +41,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=0.0,
         help="一方的な敵対が失敗する確率 (失敗時は t を逆に奪われる)",
     )
+    p.add_argument(
+        "--debt-mode",
+        choices=["reset", "accumulate"],
+        default="reset",
+        help="返済カウントの扱い: 再協調でリセット(初期設計) / 累積",
+    )
     p.add_argument("--respawn", type=int, default=5, help="再誕生までのターン数 X")
     p.add_argument("--initial-life", type=int, default=10)
     p.add_argument(
@@ -71,6 +77,7 @@ def main(argv: list[str] | None = None) -> None:
         g=args.g,
         t=args.t,
         hostile_fail_prob=args.hostile_fail_prob,
+        debt_mode=args.debt_mode,
         respawn_delay=args.respawn,
         initial_life=args.initial_life,
         yield_config=YieldConfig(

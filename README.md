@@ -7,6 +7,7 @@
 - [Phase 1: 単純な期待利得エージェント](docs/reports/phase1/report.md) — 図表は `scripts/phase1_report.py` で再現可能
 - [Phase 3: 「協調大好き」エージェントは世界を変えるか](docs/reports/phase3/report.md) — 図表は `scripts/phase3_report.py` で再現可能
 - [Phase 4: ルールが善意を保護する世界で、少数の善意は定着するか](docs/reports/phase4/report.md) — 図表は `scripts/phase4_report.py` で再現可能
+- [Phase 5: 条件付きの善意 vs 制度の修正 — ただ乗りへの2つの解の対決](docs/reports/phase5/report.md) — 図表は `scripts/phase5_report.py` で再現可能
 
 依存ライブラリなし(Python 3.10+ の標準ライブラリのみ)。
 
@@ -22,7 +23,7 @@ python3 -m social_sim --seed 42 \
   --out out/mixed
 ```
 
-主なオプション: `--units` `--turns` `--g` `--t` `--respawn` `--initial-life` `--yield-mode {constant,uniform,per_unit}` `--yield-min/--yield-max` `--observe-life`。全一覧は `--help`。
+主なオプション: `--units` `--turns` `--g` `--t` `--hostile-fail-prob` `--debt-mode {reset,accumulate}` `--respawn` `--initial-life` `--yield-mode {constant,uniform,per_unit}` `--yield-min/--yield-max` `--observe-life`。全一覧は `--help`。
 
 出力:
 
@@ -37,6 +38,7 @@ python3 -m social_sim --seed 42 \
 | `rational` | 相手の攻撃確率を履歴から推定し、単純な期待利得を最大化 |
 | `titfortat` | 相手が直前に自分へ向けた行動を鏡写し(初手は孤立) |
 | `cooperator` | 協調大好き。死なない余力(生命力 > 2g+2)がある限り無条件で協調し、決して敵対しない |
+| `reciprocator` | 条件付きの協調大好き。新しい隣人には先に贈るが、協調を返してこない相手には協調をやめる |
 | `random` | 3行動から一様ランダム |
 | `isolate` | 常に孤立 |
 
